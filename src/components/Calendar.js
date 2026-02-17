@@ -18,7 +18,21 @@ const MONTH_NAMES = [
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+const hexToRgba = (hex, alpha) => {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};
+
+const getPortForDate = (ports, date) => {
+  if (!ports || ports.length === 0) return null;
+  const dateStr = format(date, 'yyyy-MM-dd');
+  return ports.find(p => p.name && p.startDate && p.endDate && dateStr >= p.startDate && dateStr <= p.endDate) || null;
+};
+
 function Calendar({ settings, year }) {
+  const ports = settings.ports || [];
   const [tooltip, setTooltip] = useState({ visible: false, x: 0, y: 0, content: null });
 
   const handleDayHover = (e, date) => {
@@ -28,8 +42,9 @@ function Calendar({ settings, year }) {
       settings.daysOn,
       settings.daysOff
     );
+    const port = getPortForDate(ports, date);
 
-    const rect = e.target.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     setTooltip({
       visible: true,
       x: rect.left + window.scrollX,
@@ -37,6 +52,7 @@ function Calendar({ settings, year }) {
       content: {
         date: format(date, 'EEEE, MMMM d, yyyy'),
         statuses,
+        port,
       },
     });
   };
@@ -66,15 +82,26 @@ function Calendar({ settings, year }) {
           : [];
 
         const onDutyMembers = statuses.filter(s => s.isOnDuty);
+        const port = isCurrentMonth ? getPortForDate(ports, day) : null;
+
+        const cellStyle = port
+          ? { backgroundColor: hexToRgba(port.color, 0.25), borderColor: hexToRgba(port.color, 0.6) }
+          : undefined;
 
         week.push(
           <td
             key={day.toISOString()}
             className={`calendar-day ${!isCurrentMonth ? 'other-month' : ''} ${isTodayDate ? 'today' : ''}`}
+            style={cellStyle}
             onMouseEnter={(e) => isCurrentMonth && handleDayHover(e, day)}
             onMouseLeave={handleDayLeave}
           >
             <span className="day-number">{format(day, 'd')}</span>
+            {port && (
+              <span className="port-label" style={{ color: port.color }}>
+                {port.name}
+              </span>
+            )}
             {isCurrentMonth && (
               <div className="crew-indicators">
                 {onDutyMembers.map((member) => (
@@ -122,6 +149,17 @@ function Calendar({ settings, year }) {
             {member.name}
           </span>
         ))}
+        {ports.filter(p => p.name).length > 0 && (
+          <>
+            <span className="legend-title" style={{ marginLeft: '1rem' }}>In Port:</span>
+            {ports.filter(p => p.name).map((port) => (
+              <span key={port.id} className="legend-item">
+                <span className="legend-dot legend-dot-square" style={{ backgroundColor: port.color }} />
+                {port.name}
+              </span>
+            ))}
+          </>
+        )}
       </div>
 
       <div className="months-grid">
@@ -134,6 +172,12 @@ function Calendar({ settings, year }) {
           style={{ left: tooltip.x, top: tooltip.y }}
         >
           <div className="tooltip-date">{tooltip.content.date}</div>
+          {tooltip.content.port && (
+            <div className="tooltip-port" style={{ borderColor: tooltip.content.port.color }}>
+              <span className="tooltip-port-swatch" style={{ backgroundColor: tooltip.content.port.color }} />
+              <span>In port: <strong>{tooltip.content.port.name}</strong></span>
+            </div>
+          )}
           <div className="tooltip-statuses">
             {tooltip.content.statuses.map((status) => (
               <div key={status.id} className="tooltip-status">

@@ -654,6 +654,166 @@ body {
   border-color: var(--text-primary);
 }
 
+/* Port label inside calendar cell */
+.port-label {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+/* Square swatch for port legend */
+.legend-dot-square {
+  border-radius: 3px;
+}
+
+/* Tooltip port row */
+.tooltip-port {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.tooltip-port-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Ports settings */
+.port-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.port-item {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.port-item-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.port-item-dates {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.port-date-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.port-date-field label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.port-date-field input[type="date"] {
+  padding: 0.4rem 0.6rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.port-date-field input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+.port-color-preview {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.port-add-btn {
+  margin-top: 1rem;
+}
+
+/* Port legend in Ports tab */
+.port-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.port-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.port-legend-item:last-child {
+  border-bottom: none;
+}
+
+.port-legend-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.port-legend-name {
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.port-legend-dates {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* pair-input in Settings */
+.pair-input {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pair-input label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pair-input select {
+  padding: 0.4rem 0.6rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .app-header {

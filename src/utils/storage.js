@@ -7,6 +7,7 @@ export const getDefaultSettings = () => ({
   ],
   daysOn: 28,
   daysOff: 28,
+  ports: [],
 });
 
 export const loadData = () => {

@@ -3,12 +3,14 @@ import './App.css';
 import Calendar from './components/Calendar';
 import Timeline from './components/Timeline';
 import Settings from './components/Settings';
+import Ports from './components/Ports';
 import { loadData, saveData } from './utils/storage';
 import { exportToCSV } from './utils/rotation';
 
 const TABS = {
   CALENDAR: 'calendar',
   TIMELINE: 'timeline',
+  PORTS: 'ports',
   SETTINGS: 'settings',
 };
 
@@ -41,7 +43,7 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Maritime Crew Rotation Scheduler</h1>
+        <h1>MV Endurance Rotation Calculator</h1>
         <div className="header-controls">
           <div className="year-selector">
             <button onClick={() => handleYearChange(-1)} className="year-btn">
@@ -72,6 +74,12 @@ function App() {
           Timeline
         </button>
         <button
+          className={`tab-btn ${activeTab === TABS.PORTS ? 'active' : ''}`}
+          onClick={() => setActiveTab(TABS.PORTS)}
+        >
+          Ports
+        </button>
+        <button
           className={`tab-btn ${activeTab === TABS.SETTINGS ? 'active' : ''}`}
           onClick={() => setActiveTab(TABS.SETTINGS)}
         >
@@ -85,6 +93,9 @@ function App() {
         )}
         {activeTab === TABS.TIMELINE && (
           <Timeline settings={settings} year={year} />
+        )}
+        {activeTab === TABS.PORTS && (
+          <Ports settings={settings} onSettingsChange={setSettings} />
         )}
         {activeTab === TABS.SETTINGS && (
           <Settings settings={settings} onSettingsChange={setSettings} />

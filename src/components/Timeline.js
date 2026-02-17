@@ -50,7 +50,8 @@ function Timeline({ settings, year }) {
             member,
             year,
             settings.daysOn,
-            settings.daysOff
+            settings.daysOff,
+            settings.crewMembers
           );
 
           return (

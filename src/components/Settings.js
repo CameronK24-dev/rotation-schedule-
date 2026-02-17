@@ -120,6 +120,20 @@ function Settings({ settings, onSettingsChange }) {
                   onChange={(e) => handleUpdateCrew(member.id, 'firstDayOn', e.target.value)}
                 />
               </div>
+              <div className="pair-input">
+                <label>Paired rotation with:</label>
+                <select
+                  value={member.pairedWith || ''}
+                  onChange={(e) => handleUpdateCrew(member.id, 'pairedWith', e.target.value || null)}
+                >
+                  <option value="">None</option>
+                  {settings.crewMembers
+                    .filter(m => m.id !== member.id)
+                    .map(m => (
+                      <option key={m.id} value={m.id}>{m.name}</option>
+                    ))}
+                </select>
+              </div>
               <button
                 className="btn-remove"
                 onClick={() => handleRemoveCrew(member.id)}
